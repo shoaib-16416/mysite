@@ -1,0 +1,29 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Polls Index</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <h1>Poll Questions</h1>
+
+    {% if latest_question_list %}
+        <ul>
+            {% for question in latest_question_list %}
+                <li>
+                    <!-- Link to the question detail page -->
+                    <a href="{% url 'mysite:detail' question.id %}">
+                        {{ question.question_text }}
+                    </a>
+                    <br>
+                    <small>Published on: {{ question.publication_date }}</small>
+                </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p>No polls are available right now.</p>
+    {% endif %}
+</body>
+</html>

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Book Form</title>
+</head>
+<body>
+    <h1>Add or Update a Book</h1>
+
+    <form method="post">
+        {% csrf_token %}
+
+        <!-- Render the form fields -->
+        {{ form.as_p }}
+
+        <input type="submit" value="Submit">
+    </form>
+
+    <!-- Optional: Display errors -->
+    {% if form.errors %}
+        <ul style="color: red;">
+            {% for field in form %}
+                {% for error in field.errors %}
+                    <li>{{ field.label }}: {{ error }}</li>
+                {% endfor %}
+            {% endfor %}
+            {% for error in form.non_field_errors %}
+                <li>{{ error }}</li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+</body>
+</html>

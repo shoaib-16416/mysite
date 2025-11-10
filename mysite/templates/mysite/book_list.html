@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Books List</title>
+</head>
+<body>
+    <h1>Available Books</h1>
+
+    {% if object_list %}
+        <form method="post" action="">
+            {% csrf_token %}
+            {% for book in object_list %}
+                <input type="radio" name="book_id" id="book{{ forloop.counter }}" value="{{ book.id }}">
+                <label for="book{{ forloop.counter }}">
+                    {{ book.name }} — Version {{ book.latest_version }} (Published: {{ book.was_published }})
+                </label><br>
+            {% endfor %}
+            <br>
+            <input type="submit" value="Select Latest Version">
+        </form>
+    {% else %}
+        <p>No books available.</p>
+    {% endif %}
+</body>
+</html>
