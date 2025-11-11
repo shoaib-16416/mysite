@@ -1,0 +1,15 @@
+{% extends "mysite/index.html" %}
+{% block content %}
+  <h1>Publishers</h1>
+  <ul>
+    {% for publisher in object_list %}
+      <li>
+        <strong>{{ publisher.name }}</strong><br>
+        {{ publisher.city }}, {{ publisher.country }}<br>
+        Website: <a href="{{ publisher.website }}">{{ publisher.website }}</a>
+      </li>
+    {% empty %}
+      <li>No publishers found.</li>
+    {% endfor %}
+  </ul>
+{% endblock %}
